@@ -64,6 +64,7 @@ h1{margin:0;font-weight:600;font-size:clamp(33px,10.6vw,46px);line-height:1.14;l
 .grid>*{box-shadow:0 4px 14px #0000000a;border:1px solid var(--line);background:var(--tile);border-radius:22px;padding:20px;display:flex;align-items:center;gap:18px}
 .sq{flex-direction:column;align-items:flex-start!important;justify-content:space-between;min-height:130px}
 .w{grid-column:1/-1;min-height:74px}.w span{flex:1}.go{width:18px;color:var(--soft)}
+#alt{grid-column:1/-1;display:grid;place-items:center;min-height:44px;margin:-6px 0;border:0;background:none;box-shadow:none;padding:0;font-size:14px;color:var(--soft);text-decoration:underline;text-underline-offset:3px}#alt[hidden]{display:none}
 .music{min-height:102px;background:linear-gradient(100deg,#ffffff,#e2e2e0)!important;border-color:#dadad8!important}.music small{color:#58585c}
 .eq{display:flex;align-items:flex-end;gap:5px;height:32px}.eq u{width:6px;height:100%;border-radius:3px;background:#3a3a3d;transform-origin:bottom;transform:scaleY(.6);animation:e 1.1s ease-in-out infinite alternate}
 .eq u:nth-child(2){animation-delay:-.7s}.eq u:nth-child(3){animation-delay:-.3s}.eq u:nth-child(4){animation-delay:-.9s}.eq u:nth-child(5){animation-delay:-.5s}
@@ -72,7 +73,8 @@ h1{margin:0;font-weight:600;font-size:clamp(33px,10.6vw,46px);line-height:1.14;l
 <div class="grid">
 <button class="sq" id="pix" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 2.500L21.500 12 12 21.500 2.500 12ZM12 8.500v7M8.500 12h7"/></svg><span><b>Pix</b><small>copiar ou QR code</small></span></button>
 <a class="sq" href="https://www.linkedin.com/in/gabrielewbankrdanon"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.500"/><path d="M9 7V4h6v3M3 13h18"/></svg><span><b>LinkedIn</b><small>vamos nos conectar</small></span></a>
-<a class="w" href="mailto:danongabriel@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><b>Me mande um e-mail</b><small>danongabriel@gmail.com</small></span><svg class="i go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="w" id="mail" href="mailto:danongabriel@gmail.com"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg><span><b>Me mande um e-mail</b><small>danongabriel@gmail.com</small></span><svg class="i go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a id="alt" href="mailto:danongabriel@gmail.com" hidden>O Gmail não abriu? Usar outro app de e-mail</a>
 <a class="w music" href="https://open.spotify.com/user/12182364422"><span><b>Minhas playlists</b><small>ouça no Spotify</small></span><div class="eq" aria-hidden="true"><u></u><u></u><u></u><u></u><u></u></div></a>
 <a class="w" href="https://wa.me/5521996666161?text=Oi%2C%20Gabriel!%20Achei%20o%20seu%20cart%C3%A3o."><svg class="i" viewBox="0 0 24 24"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 9.500h19M6.500 15h4"/></svg><span><b>Achou este cartão?</b><small>me avise, por favor</small></span><svg class="i go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
 </div>
@@ -115,6 +117,10 @@ $("save").onclick=async()=>{
   a.href=u;a.download="gabriel-danon.vcf";document.body.append(a);a.click();a.remove();
   setTimeout(()=>URL.revokeObjectURL(u),60000);
   say("Abra o arquivo baixado para adicionar o contato.")};
+// E-mail pelo Gmail: app no iPhone, site no computador; no Android o mailto já costuma abrir o Gmail
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+if(ios&&!inClaude){$("mail").href="googlegmail://co?to=danongabriel@gmail.com";$("mail").onclick=()=>setTimeout(()=>$("alt").hidden=false,1200)}
+else if(!/Android/.test(ua)){$("mail").href="https://mail.google.com/mail/?view=cm&fs=1&to=danongabriel@gmail.com";$("mail").target="_blank";$("mail").rel="noopener"}
 const card=$("card"),tip=$("tip");
 if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
   let x=0,y=0,tx=0,ty=0,last=-1e9,b0=null,g0=0;
