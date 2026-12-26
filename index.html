@@ -101,8 +101,7 @@ dialog button{width:100%;min-height:52px;border-radius:16px;text-align:center;fo
 </main>
 <script>{
 const $=i=>document.getElementById(i);
-const VCF=["BEGIN:VCARD","VERSION:3.0","N:Danon;Gabriel;;;","FN:Gabriel Danon","TEL;TYPE=CELL:+5521996666161","EMAIL;TYPE=INTERNET:danongabriel@gmail.com",
-"item1.URL:https://www.linkedin.com/in/gabrielewbankrdanon","item1.X-ABLabel:LinkedIn","item2.URL:https://www.instagram.com/gabriel_danon","item2.X-ABLabel:Instagram","END:VCARD",""].join("\r\n");
+const VCF=["BEGIN:VCARD","VERSION:3.0","N:Danon;Gabriel;;;","FN:Gabriel Danon","TEL;TYPE=CELL:+5521996666161","END:VCARD",""].join("\r\n");
 const say=t=>$("note").textContent=t;
 const inClaude=!!window.claude?.use;
 const dl=inClaude?window.claude.use("downloads").catch(()=>null):null;
